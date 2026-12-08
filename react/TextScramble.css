@@ -1,0 +1,61 @@
+/**
+ * AnimateBox.dev — Text Scramble
+ * https://animatebox.dev
+ *
+ * Decode-style character scramble. Theme via --ab-ts-* variables.
+ * Default visual system: DM Sans, black/white, solid backgrounds.
+ */
+
+.ab-text-scramble {
+  --ab-ts-bg: transparent;
+  --ab-ts-color: #f3f1ec;
+  --ab-ts-muted: rgba(243, 241, 236, 0.55);
+  --ab-ts-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-ts-size: clamp(1.15rem, 2.4vw, 1.65rem);
+  --ab-ts-leading: 1.2;
+  --ab-ts-tracking: 0.04em;
+  --ab-ts-weight: 500;
+
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  color: var(--ab-ts-color);
+  background: var(--ab-ts-bg);
+  font-family: var(--ab-ts-font);
+  font-size: var(--ab-ts-size);
+  font-weight: var(--ab-ts-weight);
+  line-height: var(--ab-ts-leading);
+  letter-spacing: var(--ab-ts-tracking);
+  font-optical-sizing: auto;
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  cursor: default;
+  user-select: none;
+}
+
+.ab-text-scramble--lg {
+  --ab-ts-size: clamp(2.4rem, 6vw, 4.5rem);
+  --ab-ts-tracking: -0.02em;
+  --ab-ts-weight: 600;
+  --ab-ts-leading: 1.05;
+}
+
+.ab-text-scramble--muted {
+  color: var(--ab-ts-muted);
+}
+
+.ab-text-scramble--uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  --ab-ts-size: 0.78rem;
+  --ab-ts-weight: 600;
+}
+
+.ab-text-scramble[data-settled="false"] {
+  opacity: 0.92;
+}
+
+.ab-text-scramble[data-reduced="true"] {
+  opacity: 1;
+}

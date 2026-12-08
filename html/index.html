@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Text Scramble</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.55);
+        --page-line: rgba(243, 241, 236, 0.12);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--page-muted);
+        pointer-events: none;
+      }
+
+      .stage {
+        width: min(920px, calc(100% - 3rem));
+        margin: 0 auto;
+        padding: 16vh 0 30vh;
+      }
+
+      .block {
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.35rem;
+        padding: 2rem 0;
+      }
+
+      .kicker {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--page-muted);
+      }
+
+      .rule {
+        width: 3rem;
+        height: 1px;
+        background: var(--page-line);
+        border: 0;
+        margin: 0;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem 1.1rem;
+      }
+
+      .meta-row .ab-text-scramble--uppercase {
+        --ab-ts-color: var(--page-muted);
+      }
+
+      .dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--page-line);
+        flex-shrink: 0;
+      }
+
+      .ab-text-scramble--lg {
+        --ab-ts-color: var(--page-fg);
+        max-width: 14ch;
+      }
+
+      .ab-text-scramble--body {
+        --ab-ts-size: clamp(1.05rem, 2vw, 1.35rem);
+        --ab-ts-tracking: 0.01em;
+        --ab-ts-weight: 400;
+        --ab-ts-leading: 1.45;
+        --ab-ts-muted: var(--page-muted);
+        max-width: 36ch;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Scroll · Hover</p>
+
+    <div class="stage">
+      <section class="block">
+        <p class="kicker">01 — Eyebrow</p>
+        <div class="meta-row">
+          <span
+            class="ab-text-scramble ab-text-scramble--uppercase"
+            id="scramble-1"
+            >Est. 2019</span
+          >
+          <span class="dot" aria-hidden="true"></span>
+          <span
+            class="ab-text-scramble ab-text-scramble--uppercase"
+            id="scramble-2"
+            >Motion Studio</span
+          >
+          <span class="dot" aria-hidden="true"></span>
+          <span
+            class="ab-text-scramble ab-text-scramble--uppercase"
+            id="scramble-3"
+            >Seoul · London · NYC</span
+          >
+        </div>
+        <hr class="rule" />
+      </section>
+
+      <section class="block">
+        <p class="kicker">02 — Headline</p>
+        <h1 class="ab-text-scramble ab-text-scramble--lg" id="scramble-4">
+          We Frame The Future
+        </h1>
+        <hr class="rule" />
+      </section>
+
+      <section class="block">
+        <p class="kicker">03 — Coordinates</p>
+        <p
+          class="ab-text-scramble ab-text-scramble--body"
+          id="scramble-5"
+          data-scramble-text="27.1127° S, 109.3497° W"
+        >
+          27.1127° S, 109.3497° W
+        </p>
+        <p class="ab-text-scramble ab-text-scramble--muted ab-text-scramble--body" id="scramble-6">
+          Hover any line to replay the decode.
+        </p>
+      </section>
+
+      <section class="block">
+        <p class="kicker">04 — Closing</p>
+        <h2 class="ab-text-scramble ab-text-scramble--lg" id="scramble-7">
+          Quiet type. Loud settle.
+        </h2>
+      </section>
+    </div>
+
+    <script src="../vendor/gsap/dist/gsap.min.js"></script>
+    <script src="../vendor/gsap/dist/ScrollTrigger.min.js"></script>
+    <script src="./text-scramble.js"></script>
+    <script>
+      const instances = [
+        createTextScramble("#scramble-1", { duration: 1.1 }),
+        createTextScramble("#scramble-2", { duration: 1.15 }),
+        createTextScramble("#scramble-3", { duration: 1.25 }),
+        createTextScramble("#scramble-4", {
+          duration: 1.35,
+          hoverDuration: 1.0,
+        }),
+        createTextScramble("#scramble-5", {
+          duration: 1.4,
+          hoverDuration: 1.05,
+        }),
+        createTextScramble("#scramble-6", {
+          duration: 1.2,
+          hoverDuration: 0.85,
+        }),
+        createTextScramble("#scramble-7", {
+          duration: 1.3,
+          hoverDuration: 0.95,
+        }),
+      ];
+
+      window.addEventListener("beforeunload", () => {
+        instances.forEach((i) => i.destroy());
+      });
+    </script>
+  </body>
+</html>
